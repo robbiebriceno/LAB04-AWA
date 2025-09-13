@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Películas</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@materializecss/materialize@1.0.0/dist/css/materialize.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+        }
+        .card-panel {
+            margin-top: 30px;
+            margin-bottom: 40px;
+        }
+        h3, h4 {
+            color: #3949ab;
+        }
+        .table-container {
+            margin-top: 40px;
+        }
+        .input-field input:focus + label {
+            color: #3949ab !important;
+        }
+        .input-field input:focus {
+            border-bottom: 2px solid #3949ab !important;
+            box-shadow: 0 1px 0 0 #3949ab !important;
+        }
+        .btn {
+            background-color: #3949ab;
+        }
+        .btn:hover {
+            background-color: #1a237e;
+        }
+    </style>
+</head>
+<body class="container">
+    <div class="card-panel z-depth-2">
+        <h3 class="center-align"><i class="material-icons left">movie</i>Agregar Nueva Película</h3>
+        <form action="/movies" method="POST">
+            <div class="row">
+                <div class="input-field col s12 m6">
+                    <input id="title" name="title" type="text" required>
+                    <label for="title">Título</label>
+                </div>
+                <div class="input-field col s12 m6">
+                    <input id="director" name="director" type="text" required>
+                    <label for="director">Director</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="input-field col s12 m4">
+                    <input id="year" name="year" type="number" required>
+                    <label for="year">Año</label>
+                </div>
+                <div class="input-field col s12 m4">
+                    <input id="genre" name="genre" type="text" required>
+                    <label for="genre">Género</label>
+                </div>
+                <div class="input-field col s12 m4">
+                    <input id="rating" name="rating" type="number" min="1" max="10" required>
+                    <label for="rating">Calificación</label>
+                </div>
+            </div>
+            <div class="row center-align">
+                <button class="btn waves-effect waves-light" type="submit">
+                    Guardar <i class="material-icons right">send</i>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="table-container">
+        <h4 class="center-align"><i class="material-icons left">list</i>Películas Registradas</h4>
+        <table class="highlight white z-depth-1">
+            <thead class="blue lighten-4">
+                <tr>
+                    <th>Título</th>
+                    <th>Director</th>
+                    <th>Año</th>
+                    <th>Género</th>
+                    <th>Calificación</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% movies.forEach(movie => { %>
+                    <tr>
+                        <td><%= movie.title %></td>
+                        <td><%= movie.director %></td>
+                        <td><%= movie.year %></td>
+                        <td><%= movie.genre %></td>
+                        <td><span class="badge blue white-text" style="font-size:1em"><%= movie.rating %></span></td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@materializecss/materialize@1.0.0/dist/js/materialize.min.js"></script>
+</body>
+</html>
